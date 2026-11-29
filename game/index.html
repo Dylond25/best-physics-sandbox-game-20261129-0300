@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Physics Sandbox: Hold 12 Loads, 3 Challenges</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b2436;
+    font-family: "Trebuchet MS", Verdana, sans-serif; color: #f4ead2; }
+  #stage { position: fixed; inset: 0; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .bar { position: absolute; left: 0; right: 0; display: flex; gap: 6px; align-items: center;
+    padding: 6px 10px; box-sizing: border-box; background: rgba(16, 22, 38, 0.92);
+    border-bottom: 2px solid #c98f2e; z-index: 5; flex-wrap: wrap; }
+  #toolbar { top: 0; }
+  #hud { bottom: 0; border-bottom: none; border-top: 2px solid #c98f2e; background: rgba(16, 22, 38, 0.88); }
+  .logo { font-weight: bold; font-size: 20px; color: #ffd76a; letter-spacing: 1px; margin-right: 8px; }
+  .logo small { color: #9fb4d8; font-size: 11px; letter-spacing: 0; display: block; }
+  button.tool, button.act { border: 2px solid #5a6b8c; background: #2a3550; color: #f4ead2;
+    font-family: inherit; font-size: 13px; font-weight: bold; padding: 7px 10px; border-radius: 8px;
+    cursor: pointer; min-width: 74px; }
+  button.tool:hover, button.act:hover { border-color: #ffd76a; }
+  button.tool.on { background: #c98f2e; color: #1b2436; border-color: #ffd76a; }
+  button.act { background: #3d5a34; border-color: #7fb069; }
+  button.act.warn { background: #6b2f2f; border-color: #d96a6a; }
+  .sep { width: 2px; height: 28px; background: #5a6b8c; margin: 0 4px; }
+  .stat { font-size: 13px; line-height: 1.35; }
+  .stat b { color: #ffd76a; }
+  #goal { font-size: 14px; font-weight: bold; color: #ffe9a8; }
+  #toast { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); z-index: 6;
+    background: rgba(16, 22, 38, 0.94); border: 2px solid #ffd76a; border-radius: 10px;
+    padding: 8px 16px; font-size: 15px; font-weight: bold; display: none; }
+  #help { position: absolute; right: 10px; top: 64px; z-index: 6; width: 230px; font-size: 12px;
+    line-height: 1.5; background: rgba(16, 22, 38, 0.85); border: 1px solid #5a6b8c;
+    border-radius: 10px; padding: 8px 10px; }
+  #help b { color: #ffd76a; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" aria-label="Tumbleworks physics sandbox: build bridges, towers and launchers from beams, boxes, wheels and ropes"></canvas>
+  <div class="bar" id="toolbar">
+    <div class="logo">TUMBLEWORKS<small>physics sandbox &bull; build it, break it, fix it</small></div>
+    <button class="tool on" data-tool="beam">Wood Beam</button>
+    <button class="tool" data-tool="steel">Steel Beam</button>
+    <button class="tool" data-tool="box">Crate</button>
+    <button class="tool" data-tool="ball">Ball</button>
+    <button class="tool" data-tool="wheel">Wheel</button>
+    <button class="tool" data-tool="rope">Rope</button>
+    <button class="tool" data-tool="pin">Anchor Pin</button>
+    <button class="tool" data-tool="bomb">Bomb</button>
+    <button class="tool" data-tool="grab">Grab</button>
+    <button class="tool" data-tool="erase">Erase</button>
+    <div class="sep"></div>
+    <button class="act" id="btn-test">TEST: Drop Load</button>
+    <button class="act warn" id="btn-clear">Clear Build</button>
+  </div>
+  <div id="toast"></div>
+  <div id="help"><b>How to play</b><br>
+    Drag on the ground to place beams &amp; crates. Click a part to pin it.
+    <b>1</b> Bridge &mdash; hold <b>12 loads</b> &nbsp;<b>2</b> Tower &mdash; reach the <b>gold line</b>
+    &nbsp;<b>3</b> Launcher &mdash; hit the <b>flag</b>. <b>Space</b> = test &nbsp;<b>R</b> = reset &nbsp;<b>Del</b> = erase</div>
+  <div class="bar" id="hud">
+    <span id="goal">CHALLENGE 1 &mdash; BRIDGE: span the gap and hold 12 loads</span>
+    <div class="sep"></div>
+    <span class="stat">Mode: <b id="mode-name">Bridge</b> &nbsp;|&nbsp; Loads held: <b id="loads">0 / 12</b> &nbsp;|&nbsp; Height: <b id="height">0 m</b> &nbsp;|&nbsp; Parts: <b id="parts">0</b> &nbsp;|&nbsp; Score: <b id="score">0</b></span>
+    <div class="sep"></div>
+    <button class="tool" data-mode="bridge">1 Bridge</button>
+    <button class="tool" data-mode="tower">2 Tower</button>
+    <button class="tool" data-mode="launcher">3 Launcher</button>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
