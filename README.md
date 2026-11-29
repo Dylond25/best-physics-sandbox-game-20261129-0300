@@ -1,8 +1,8 @@
 # Tumbleworks — Physics Sandbox: Hold 12 Loads, 3 Challenges
 
 ![make.fun](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)
-![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/Dylond25/best-physics-sandbox-game-20261129-0300-repo/rank.svg)
-![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/Dylond25/best-physics-sandbox-game-20261129-0300-repo/reward.svg)
+![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/Dylond25/best-physics-sandbox-game-20261129-0300/rank.svg)
+![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/Dylond25/best-physics-sandbox-game-20261129-0300/reward.svg)
 
 An original 2D physics sandbox game for the [make.fun best physics sandbox game bounty](https://make.fun/c/best-physics-sandbox-game-20261129-0300). Build with wood beams, steel beams, crates, balls, wheels, ropes and anchor pins; then break it all with bombs and gravity.
 
